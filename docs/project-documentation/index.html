@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Art Generator + Student Art Gallery | Gen AI MERN Art Project</title>
+<meta name="description" content="Build an AI Art Generator + Student Art Gallery: a text-to-image MERN stack project with authentication, gallery, moderation, API, database design, tests and deployment guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+<strong>AI Art Generator + Student Art Gallery</strong>
+<a class="btn sm" href="downloads/ai-art-gallery-project.zip" download>Download project</a>
+<a class="btn sm alt" href="downloads/project-guide.pdf" download>Project guide</a>
+<button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="side">Menu</button>
+</header>
+
+<div class="hero"><div class="hero-in">
+<div>
+<h1>Turn a text prompt into artwork, then share it with a student community</h1>
+<p>A complete Gen AI, MERN stack project: users write a prompt, an AI text-to-image service creates the image, and students save, publish, like and comment on it in a gallery.</p>
+<div class="acts">
+<a class="btn" href="downloads/ai-art-gallery-project.zip" download>Download project (zip)</a>
+<a class="btn alt" href="downloads/project-guide.pdf" download>Download project guide</a>
+<a class="btn alt" href="#code">View source code</a>
+</div></div>
+<img src="img/hero.webp" width="1200" height="630" alt="AI Art Generator and Student Art Gallery banner">
+</div></div>
+
+<div class="layout">
+<nav class="side" id="side" aria-label="Page sections">
+<a href="#overview">1. Project overview</a><a href="#scope">2. Scope and features</a><a href="#tech">3. Technology choices</a><a href="#roles">4. User roles</a><a href="#pages">5. Pages and UI</a><a href="#workflows">6. Workflows</a><a href="#architecture">7. Architecture</a><a href="#database">8. Database and ER</a><a href="#api">9. REST API</a><a href="#security">10. Security and AI</a><a href="#structure">11. Folder structure</a><a href="#commands">12. Commands and setup</a><a href="#testing">13. Testing</a><a href="#docs">14. Documentation</a><a href="#tradeoffs">15. Pros, cons, alternatives</a><a href="#env">16. Environment variables</a><a href="#deploy">17. Deployment</a><a href="#code">18. Full source code</a><a href="#contract">19. Build instructions</a>
+</nav>
+<main>
+
+<section id="overview"><img src="img/overview.webp" width="1200" height="630" alt="Project overview" loading="lazy">
+<h2>1. Project overview</h2>
+<p><b>Project name:</b> AI Art Generator + Student Art Gallery. <b>Domain:</b> Generative AI, creative technology, education.</p>
+<p>A user writes a natural-language prompt, an AI text-to-image service generates artwork, and the user can save it, download it, publish it to a student gallery and interact with other creators.</p>
+<h3>Problem being solved</h3>
+<ul><li>Beginners may lack drawing skills or expensive design software.</li><li>They need a simple way to turn ideas into visual concepts with text.</li><li>Generated work is scattered across tools; a shared gallery gives students one place to showcase and discover art.</li><li>The app teaches responsible AI use by showing prompts, creator names and AI-generated labels.</li></ul>
+<h3>Goals</h3>
+<ul><li>A usable text-to-image workflow.</li><li>A student gallery with profiles and discovery.</li><li>Reliable storage of users, artworks, likes, comments and generation history.</li><li>A real full-stack demo: secure API, AI integration, testing and deployment.</li></ul>
+<h3>Success criteria</h3>
+<ul><li>A new user can register, sign in, generate an image, see its status, save or download it and publish it.</li><li>Signed-in users can browse, search, like, comment and report.</li><li>An admin can review reports and moderate content.</li><li>The app handles API errors, rate limits, empty states and mobile layouts.</li></ul></section>
+
+<section id="scope"><img src="img/scope.webp" width="1200" height="630" alt="Scope and features" loading="lazy">
+<h2>2. Scope and feature requirements</h2>
+<p>Build a complete MVP first, then the optional advanced features.</p>
+<div class="tbl"><table><tr><th>Module</th><th>Required behaviour</th></tr>
+<tr><td>Authentication</td><td>Register, login, logout, hashed passwords, JWT session, protected routes, role-based access.</td></tr>
+<tr><td>AI generator</td><td>Prompt input and validation, style presets, aspect ratio, generation request, loading state, result preview, retry, download, save to history.</td></tr>
+<tr><td>Gallery</td><td>Public gallery, artwork detail, pagination, search, category and style filters, newest and popular sorting.</td></tr>
+<tr><td>Publishing</td><td>Publish a generated image or upload one; title, description, tags, category, visibility, AI disclosure.</td></tr>
+<tr><td>Social actions</td><td>Like and unlike, comments, shareable URL, report content, creator attribution.</td></tr>
+<tr><td>Student profile</td><td>Avatar, display name, bio, own artworks, generation history, liked artworks, edit profile.</td></tr>
+<tr><td>Admin</td><td>Dashboard metrics, user list, artwork moderation, report queue, hide or remove content, audit trail.</td></tr>
+<tr><td>Reliability</td><td>Form validation, API error messages, loading and empty states, responsive UI, basic accessibility, logging.</td></tr></table></div>
+<h3>Advanced features (after the core MVP works)</h3>
+<ul><li>Prompt enhancement suggestions, favorites and collections, follow creators, image variation and upscaling.</li><li>Content moderation before publishing, daily generation quotas, email verification and password reset.</li><li>Creator analytics, featured collections, leaderboard, downloadable artwork metadata, multilingual interface.</li></ul>
+<div class="note"><b>Out of scope unless approved:</b> training a foundation model, a custom GPU cluster, payments and subscriptions, and public direct messaging.</div></section>
+
+<section id="tech"><img src="img/tech.webp" width="1200" height="630" alt="Technology stack" loading="lazy">
+<h2>3. Technology choices and rationale</h2>
+<div class="tbl"><table><tr><th>Layer</th><th>Choice</th><th>Why</th></tr>
+<tr><td>Frontend</td><td>React + Vite</td><td>Component-based UI and fast local development.</td></tr>
+<tr><td>Styling</td><td>Tailwind CSS or CSS modules</td><td>Consistent responsive design.</td></tr>
+<tr><td>Backend</td><td>Node.js + Express</td><td>JavaScript across the stack, REST API, middleware ecosystem.</td></tr>
+<tr><td>Database</td><td>MongoDB + Mongoose</td><td>Flexible documents for users, artworks, comments, likes, generations.</td></tr>
+<tr><td>Authentication</td><td>bcrypt + JWT in HttpOnly cookie</td><td>Hashed passwords; avoids long-lived tokens in localStorage.</td></tr>
+<tr><td>AI generation</td><td>Provider adapter for a hosted text-to-image API</td><td>No heavy local model; provider can be replaced.</td></tr>
+<tr><td>Image storage</td><td>Cloudinary or similar</td><td>Images live outside MongoDB; only URLs and metadata are saved.</td></tr>
+<tr><td>Testing</td><td>Vitest, React Testing Library, Jest or Node test runner, Supertest, Playwright</td><td>Unit, API and end-to-end coverage.</td></tr>
+<tr><td>Deployment</td><td>Frontend host + API host + managed MongoDB + image storage</td><td>Separate services with environment configuration.</td></tr></table></div>
+<div class="note"><b>AI provider rule:</b> do not hard-code one vendor. Use a service with a common interface such as <code>generateImage({ prompt, negativePrompt, style, aspectRatio })</code>. Check pricing, free-tier limits, output rights, rate limits, regional availability and terms before choosing. Never promise unlimited free generation.</div>
+<div class="note"><b>Hardware:</b> development must run on an M1 MacBook Air with 8 GB RAM, so use cloud inference. The app must still start for gallery and login work if the AI key is missing, and show a setup warning instead of crashing.</div></section>
+
+<section id="roles"><img src="img/roles.webp" width="1200" height="630" alt="User roles" loading="lazy">
+<h2>4. User roles and permissions</h2>
+<div class="tbl"><table><tr><th>Role</th><th>Permissions</th></tr>
+<tr><td>Guest</td><td>View the public gallery and public artwork details; register or log in. Cannot like, comment or publish.</td></tr>
+<tr><td>Student</td><td>Manage own profile; generate and save images; upload, publish, edit and delete own work; like, comment, share and report.</td></tr>
+<tr><td>Admin</td><td>All moderation and user management; view reports; hide or remove artwork; suspend accounts; view dashboard metrics.</td></tr></table></div>
+<p>Enforce permissions on the backend, not only by hiding buttons. A student must not edit another student's artwork by changing an ID in a request: check ownership on every protected operation.</p></section>
+
+<section id="pages"><img src="img/pages.webp" width="1200" height="630" alt="Application pages" loading="lazy">
+<h2>5. Application pages and UI</h2>
+<div class="tbl"><table><tr><th>Page</th><th>Content and interaction</th></tr>
+<tr><td>Landing / Home</td><td>Brand header, hero with prompt button, featured artwork, how-it-works steps, popular styles, recent gallery, footer.</td></tr>
+<tr><td>Register / Login</td><td>Clean forms, validation, password visibility, clear errors, accessible labels.</td></tr>
+<tr><td>AI Studio</td><td>Prompt editor, optional negative prompt, style cards, aspect ratio, generate button, loading state, results grid, save and download.</td></tr>
+<tr><td>Explore Gallery</td><td>Responsive grid, search, filters, sort, pagination, empty state.</td></tr>
+<tr><td>Artwork Detail</td><td>Large image, title, prompt if the creator reveals it, creator card, date, tags, likes, comments, share, report.</td></tr>
+<tr><td>Upload Artwork</td><td>File picker, preview, title, description, tags, category, visibility, AI disclosure, validation.</td></tr>
+<tr><td>My Studio / Profile</td><td>Profile info, tabs for published works, saved generations and likes; edit profile.</td></tr>
+<tr><td>Admin Dashboard</td><td>Overview cards, chart, moderation queue, user table, report details.</td></tr>
+<tr><td>404 / Error</td><td>Helpful message and a way back home; no blank screens.</td></tr></table></div>
+<h3>Visual direction</h3>
+<ul><li>Deep navy base with electric violet and cyan accents; an optional light theme.</li><li>Large artwork cards, generous spacing, rounded corners, crisp type, one icon set.</li><li>Real generated or licensed sample art for demo data; no broken image URLs.</li><li>Responsive on desktop, tablet and mobile; skeletons or progress while loading.</li></ul>
+<p><b>Accessibility:</b> semantic HTML, keyboard focus, sufficient contrast, alt text, labels, reduced-motion support, usable touch targets.</p></section>
+
+<section id="workflows"><img src="img/workflows.webp" width="1200" height="630" alt="End-to-end workflows" loading="lazy">
+<h2>6. End-to-end workflows</h2>
+<h3>AI generation</h3><div class="flow"><span>Student enters prompt</span><i>›</i><span>React validates</span><i>›</i><span>Express authenticates</span><i>›</i><span>AI provider generates</span><i>›</i><span>Store image asset</span><i>›</i><span>Save generation record</span><i>›</i><span>Show result</span></div>
+<h3>Publishing</h3><div class="flow"><span>Choose image</span><i>›</i><span>Add metadata</span><i>›</i><span>Check file and content</span><i>›</i><span>Upload to storage</span><i>›</i><span>Create artwork record</span><i>›</i><span>Show in gallery</span></div>
+<h3>Like and comment</h3><div class="flow"><span>Open artwork</span><i>›</i><span>API checks session</span><i>›</i><span>Validate action</span><i>›</i><span>Write DB record</span><i>›</i><span>Return updated state</span></div>
+<h3>Admin moderation</h3><div class="flow"><span>User reports artwork</span><i>›</i><span>Create report</span><i>›</i><span>Admin reviews</span><i>›</i><span>Hide, remove or dismiss</span><i>›</i><span>Record moderation action</span></div>
+<h3>Flowcharts</h3><p><b>AI generation</b></p><div class="diagram" data-title="AI generation flowchart" data-flow="Enter prompt|React validates|Express checks login and quota|AI provider generates|Store image asset|Save generation record|Show result"></div><p><b>Upload and publish</b></p><div class="diagram" data-title="Upload and publish flowchart" data-flow="Choose image|Add title, tags, category|Check file type and size|Upload to storage|Create artwork record|Show in gallery"></div><p><b>Authentication</b></p><div class="diagram" data-title="Authentication flowchart" data-flow="Submit email and password|Validate input|Check bcrypt hash|Sign JWT|Set HttpOnly cookie|Access protected routes"></div><p><b>Admin moderation</b></p><div class="diagram" data-title="Admin moderation flowchart" data-flow="User reports artwork|Report saved|Admin reviews queue|Hide, remove or dismiss|Write moderation log"></div><h3>AI generation details</h3>
+<ul><li>The browser never receives the secret AI key; the frontend calls the backend.</li><li>The backend validates prompt length, allowed parameters, quota and authentication.</li><li>Use a timeout and handle provider failures, rate limits and downtime.</li><li>If generation is asynchronous, create a record with status queued, processing, succeeded or failed and expose a safe status endpoint or polling.</li><li>Save provider name, model, prompt, settings, status, safe error code, asset URL, dimensions and timestamps. Never store secrets.</li></ul></section>
+
+<section id="architecture"><img src="img/architecture.webp" width="1200" height="630" alt="System architecture" loading="lazy">
+<h2>7. Architecture and data flow</h2>
+<div class="flow"><span>React browser UI</span><i>›</i><span>Express REST API</span><i>›</i><span>Auth + validation</span><i>›</i><span>MongoDB</span><i>›</i><span>AI provider / Cloudinary</span></div>
+<ul><li>React talks to Express over HTTPS using JSON, and multipart for uploads.</li><li>Express keeps routes, controllers, services, models, validation and middleware in separate modules.</li><li>AI and image-storage calls live in service modules, not route files.</li><li>MongoDB stores metadata and relations; image files go to object storage.</li><li>Central error middleware returns one response format and hides stack traces in production.</li><li>Secrets and settings come from environment variables.</li></ul>
+<h3>Architecture diagram</h3><div class="diagram" id="arch"></div><h3>Response shape</h3>
+<pre data-copy>Success: { "success": true, "data": { ... }, "message": "..." }
+Error:   { "success": false, "error": { "code": "VALIDATION_ERROR", "message": "..." } }</pre></section>
+
+<section id="database"><img src="img/database.webp" width="1200" height="630" alt="Database and ER diagram" loading="lazy">
+<h2>8. Database design and ER diagram</h2>
+<div class="flow"><span>USER</span><i>1—many</i><span>ARTWORK</span><i>1—many</i><span>LIKE</span><span>COMMENT</span><span>REPORT</span></div>
+<h3>ER diagram</h3><div class="diagram" id="er"></div><div class="tbl"><table><tr><th>Collection</th><th>Important fields</th></tr>
+<tr><td>User</td><td>name, email (unique), passwordHash, role, avatarUrl, bio, status, createdAt, updatedAt</td></tr>
+<tr><td>Artwork</td><td>ownerId, title, description, imageUrl, thumbnailUrl, prompt, tags[], category, style, visibility, isAiGenerated, likeCount, createdAt</td></tr>
+<tr><td>Generation</td><td>userId, prompt, negativePrompt, provider, model, settings, status, artworkAssetUrl, errorCode, createdAt, completedAt</td></tr>
+<tr><td>Like</td><td>userId, artworkId, createdAt; unique index (userId, artworkId)</td></tr>
+<tr><td>Comment</td><td>userId, artworkId, text, status, createdAt, updatedAt</td></tr>
+<tr><td>Report</td><td>reporterId, artworkId, reason, details, status, reviewedBy, reviewedAt, createdAt</td></tr>
+<tr><td>ModerationLog</td><td>adminId, targetType, targetId, action, reason, createdAt</td></tr></table></div>
+<p><b>Relationships:</b> User 1—many Artwork; User 1—many Generation; Artwork 1—many Comment; User 1—many Comment; User many—many Artwork through Like; User 1—many Report as reporter; Artwork 1—many Report.</p>
+<p><b>Indexes:</b> email, ownerId + createdAt, visibility + createdAt, tags and category, artworkId, and unique userId + artworkId. Choose them from real queries and check with explain plans.</p></section>
+
+<section id="api"><img src="img/api.webp" width="1200" height="630" alt="REST API" loading="lazy">
+<h2>9. REST API requirements</h2>
+<div class="tbl"><table><tr><th>Method + endpoint</th><th>Purpose</th><th>Access</th></tr>
+<tr><td>POST /api/auth/register</td><td>Create account</td><td>Public</td></tr>
+<tr><td>POST /api/auth/login</td><td>Authenticate</td><td>Public</td></tr>
+<tr><td>POST /api/auth/logout</td><td>Clear session cookie</td><td>Authenticated</td></tr>
+<tr><td>GET /api/auth/me</td><td>Current user</td><td>Authenticated</td></tr>
+<tr><td>PATCH /api/users/me</td><td>Update profile</td><td>Authenticated</td></tr>
+<tr><td>POST /api/generations</td><td>Request AI image</td><td>Authenticated + quota</td></tr>
+<tr><td>GET /api/generations</td><td>Own generation history</td><td>Authenticated</td></tr>
+<tr><td>GET /api/generations/:id</td><td>Generation status and result</td><td>Owner or admin</td></tr>
+<tr><td>POST /api/artworks/upload</td><td>Upload image and metadata</td><td>Authenticated</td></tr>
+<tr><td>POST /api/artworks/:id/publish</td><td>Publish a saved generation</td><td>Owner</td></tr>
+<tr><td>GET /api/artworks</td><td>Browse, search, filter, sort</td><td>Public</td></tr>
+<tr><td>GET /api/artworks/:id</td><td>Artwork details</td><td>Public if visible</td></tr>
+<tr><td>PATCH /api/artworks/:id</td><td>Edit artwork metadata</td><td>Owner</td></tr>
+<tr><td>DELETE /api/artworks/:id</td><td>Delete artwork</td><td>Owner or admin</td></tr>
+<tr><td>POST /api/artworks/:id/like</td><td>Like or unlike</td><td>Authenticated</td></tr>
+<tr><td>GET /api/artworks/:id/comments</td><td>List comments</td><td>Public if visible</td></tr>
+<tr><td>POST /api/artworks/:id/comments</td><td>Create comment</td><td>Authenticated</td></tr>
+<tr><td>POST /api/artworks/:id/report</td><td>Report content</td><td>Authenticated</td></tr>
+<tr><td>GET /api/admin/overview</td><td>Admin metrics</td><td>Admin</td></tr>
+<tr><td>GET /api/admin/reports</td><td>Moderation queue</td><td>Admin</td></tr>
+<tr><td>PATCH /api/admin/reports/:id</td><td>Resolve report</td><td>Admin</td></tr></table></div>
+<p>Also provide pagination (page and limit, or cursor), allow-listed sorting, search sanitization, consistent status codes, request validation and an OpenAPI/Swagger reference.</p></section>
+
+<section id="security"><img src="img/security.webp" width="1200" height="630" alt="Security and responsible AI" loading="lazy">
+<h2>10. Security, privacy and responsible AI</h2>
+<ul><li>Hash passwords with bcrypt or Argon2; never store plaintext.</li><li>Use secure, HttpOnly, SameSite cookies for the JWT; narrow CORS; HTTPS in deployment.</li><li>Validate and sanitize input; guard against NoSQL injection, XSS, CSRF and unsafe uploads.</li><li>Limit upload size and accept only supported MIME types; check file content, not just the extension.</li><li>Rate-limit login, registration, generation, comments and reports; enforce per-user generation quotas.</li><li>Keep AI, database, JWT and storage credentials in server environment variables; ship <code>.env.example</code> with placeholders only.</li><li>Never expose provider errors, secrets, file paths or stack traces to clients.</li><li>Provide reporting and a content policy; do not generate or host unlawful or non-consensual content.</li><li>Label AI-generated work clearly; let creators choose whether to show the prompt.</li><li>Explain image ownership and provider terms; do not claim rights the provider does not grant.</li><li>Plan account and data deletion, including stored assets.</li></ul>
+<div class="note"><b>Privacy:</b> collect only necessary profile data, document what is public, never expose email addresses, and keep generation history private by default.</div></section>
+
+<section id="structure"><img src="img/structure.webp" width="1200" height="630" alt="Folder structure" loading="lazy">
+<h2>11. Folder structure and code quality</h2>
+<pre>ai-art-gallery/
+├── client/
+│   ├── public/
+│   └── src/
+│       ├── assets/  components/  pages/  layouts/
+│       ├── hooks/  context/  services/ (API client)
+│       ├── utils/  styles/  App.jsx  main.jsx
+├── server/
+│   └── src/
+│       ├── config/  controllers/  middleware/  models/
+│       ├── routes/  services/ (AI + image storage)
+│       ├── validators/  utils/  app.js  server.js
+├── docs/
+├── .gitignore
+├── README.md
+└── package.json</pre>
+<ul><li>Meaningful names, small reusable components, consistent formatting, comments for non-obvious logic.</li><li>Keep UI, API calls, business logic, database access and provider code separate.</li><li>Include <code>.env.example</code>, seed data, error handling and a useful README.</li><li>No TODOs, fake buttons, hard-coded success responses or dead navigation in core flows.</li></ul></section>
+
+<section id="commands"><img src="img/commands.webp" width="1200" height="630" alt="Commands and setup" loading="lazy">
+<h2>12. Commands and setup guide</h2>
+<p><b>Prerequisites:</b> macOS, VS Code, Node.js LTS, npm, Git, and MongoDB (local or Atlas). AI and image-storage keys are only needed when those features are used.</p>
+<div class="tbl"><table><tr><th>Command</th><th>What it does</th><th>Where to run</th></tr>
+<tr><td><code>node -v &amp;&amp; npm -v &amp;&amp; git --version</code></td><td>Checks the tools are installed. Expected: three version numbers.</td><td>Any terminal</td></tr>
+<tr><td><code>mkdir ai-art-gallery &amp;&amp; cd ai-art-gallery</code></td><td>Creates and enters the project folder.</td><td>Terminal</td></tr>
+<tr><td><code>npm create vite@latest client -- --template react</code></td><td>Creates the React app.</td><td>Project folder</td></tr>
+<tr><td><code>cd client &amp;&amp; npm install &amp;&amp; npm run dev</code></td><td>Installs packages and starts the frontend (usually http://localhost:5173). Stop with Ctrl+C.</td><td>Terminal tab 1</td></tr>
+<tr><td><code>mkdir server &amp;&amp; cd server &amp;&amp; npm init -y</code></td><td>Creates the backend package.</td><td>Terminal tab 2</td></tr>
+<tr><td><code>npm install express mongoose cors dotenv bcrypt jsonwebtoken cookie-parser multer helmet express-rate-limit</code></td><td>Installs backend dependencies.</td><td>server folder</td></tr>
+<tr><td><code>npm install -D nodemon</code></td><td>Restarts the server on file changes.</td><td>server folder</td></tr></table></div>
+<div class="note">Common fix: if a port is already in use, change <code>PORT</code> in <code>.env</code> or stop the earlier terminal with Ctrl+C. Do not kill unknown system processes. Use the exact start, build, test, lint and seed scripts from the project's <code>package.json</code>.</div></section>
+
+<section id="testing"><img src="img/testing.webp" width="1200" height="630" alt="Testing" loading="lazy">
+<h2>13. Testing and acceptance criteria</h2>
+<div class="tbl"><table><tr><th>Area</th><th>Acceptance test</th></tr>
+<tr><td>Authentication</td><td>Register, login, logout, wrong password, duplicate email, protected endpoint.</td></tr>
+<tr><td>AI generation</td><td>Valid prompt works; blank or too-long prompt rejected; missing key gives a helpful message; timeout and rate limit handled.</td></tr>
+<tr><td>Storage</td><td>Upload checks type and size; asset URL persists; deleted artwork follows the cleanup policy.</td></tr>
+<tr><td>Gallery</td><td>Visibility respected; search, filter and pagination work; empty and error states render.</td></tr>
+<tr><td>Social</td><td>Like is idempotent; duplicates blocked; comments validated; reports reach the admin queue.</td></tr>
+<tr><td>Authorization</td><td>User A cannot edit or delete User B's artwork; non-admins cannot use admin APIs.</td></tr>
+<tr><td>Responsive UI</td><td>Key pages usable on mobile, tablet and desktop; no horizontal overflow.</td></tr>
+<tr><td>Security</td><td>No secrets in the client bundle or Git; rate limits and validation tested.</td></tr>
+<tr><td>Deployment</td><td>Production build succeeds; health endpoint works; deployed frontend reaches deployed API.</td></tr></table></div>
+<p>Include test files and a pass/fail report, plus one Playwright journey: register or login, generate or use a seeded image, publish, browse, like and comment, log out. Use a clearly labelled mock for the AI adapter in automated tests.</p></section>
+
+<section id="docs"><img src="img/overview.webp" width="1200" height="630" alt="Documentation deliverable" loading="lazy">
+<h2>14. Documentation deliverable</h2>
+<p>The project ships <code>docs/project-documentation.html</code>: a responsive page explaining the project from beginner to advanced level.</p>
+<ul><li>Overview, problem, objectives, use cases and target users.</li><li>Simple explanations of terms such as Gen AI, LLM vs image model, prompt, negative prompt, inference, API, REST, frontend, backend, database, schema, authentication, authorization, JWT, middleware, environment variable, cloud storage, CDN, deployment, CORS, rate limiting and CRUD.</li><li>Complete frontend and backend source for every file, with purpose, key functions and connections.</li><li>Every install, run, stop, test, build, seed and deploy command explained.</li><li>Architecture, request flow, generation, upload, auth and moderation flowcharts, and the ER diagram.</li><li>Folder tree, API table, collection fields, environment reference and sample requests.</li><li>Real screenshots of landing, login, studio, result, gallery, detail, profile, admin, mobile, loading and error states; mark anything not yet captured as a wireframe.</li><li>Pros, cons, alternatives, testing evidence, deployment guide, troubleshooting, glossary and final checklist.</li></ul>
+<details><summary>Quick glossary</summary><p><b>Prompt:</b> the text describing the image you want. <b>Negative prompt:</b> what to leave out. <b>Inference:</b> running a trained model to get a result. <b>JWT:</b> a signed token proving who you are. <b>CORS:</b> browser rule on which sites may call your API. <b>Rate limiting:</b> capping requests per user. <b>Middleware:</b> code that runs between request and response. <b>CRUD:</b> create, read, update, delete.</p></details></section>
+
+<section id="tradeoffs"><img src="img/tradeoffs.webp" width="1200" height="630" alt="Advantages, disadvantages, alternatives" loading="lazy">
+<h2>15. Advantages, disadvantages, alternatives</h2>
+<div class="grid"><div><h3>Advantages</h3><ul><li>Generative AI plus a real community product.</li><li>Shows React, Node, Express, MongoDB, auth, file storage, third-party API and deployment.</li><li>Visual results suit portfolios and presentations.</li><li>The adapter lets you change AI models without a rewrite.</li></ul></div>
+<div><h3>Limitations</h3><ul><li>Hosted generation may cost money or have quotas.</li><li>Latency depends on provider load.</li><li>Storage and bandwidth grow quickly.</li><li>Moderation, copyright and privacy need ongoing care.</li><li>More operational work than a static site.</li></ul></div></div>
+<div class="tbl"><table><tr><th>Alternative</th><th>Better when</th><th>Trade-off</th></tr>
+<tr><td>Next.js instead of React + Express</td><td>SEO and server rendering matter</td><td>Different architecture and learning curve</td></tr>
+<tr><td>PostgreSQL instead of MongoDB</td><td>Strong relations and complex reports</td><td>More schema and migration planning</td></tr>
+<tr><td>Managed auth provider</td><td>You need secure auth faster</td><td>Vendor dependency and cost</td></tr>
+<tr><td>Managed image API</td><td>Fastest working product</td><td>Pricing, quota, lock-in</td></tr>
+<tr><td>Self-hosted diffusion model</td><td>More control at scale</td><td>Needs a GPU; unsuitable on 8 GB M1</td></tr></table></div>
+<p>This stack fits because it is JavaScript end to end, runs on modest hardware with cloud inference, and keeps the AI provider replaceable.</p></section>
+
+<section id="env"><img src="img/security.webp" width="1200" height="630" alt="Environment variables" loading="lazy">
+<h2>16. Environment variables</h2>
+<pre data-copy>PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/ai_art_gallery
+JWT_SECRET=replace_with_long_random_secret
+CLIENT_URL=http://localhost:5173
+AI_PROVIDER=your_provider
+AI_API_KEY=your_provider_key
+AI_MODEL=provider_model_name
+CLOUDINARY_CLOUD_NAME=your_cloud_name
+CLOUDINARY_API_KEY=your_api_key
+CLOUDINARY_API_SECRET=your_api_secret</pre>
+<p>Put these in <code>server/.env</code>, never commit real values, and add <code>.env</code>, <code>node_modules</code>, build output, logs and local uploads to <code>.gitignore</code>. Make secrets with <code>node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"</code> and rotate any key that was exposed. The frontend must never hold provider credentials.</p></section>
+
+<section id="deploy"><img src="img/deploy.webp" width="1200" height="630" alt="Deployment" loading="lazy">
+<h2>17. Deployment and operations</h2>
+<ul><li>Build the frontend and host it on a static or frontend host.</li><li>Deploy Express to a Node host with a health check and production start script.</li><li>Use managed MongoDB with network access limited to the API.</li><li>Configure cloud image storage, the allowed CORS origin, secure cookies, HTTPS and production variables.</li><li>Set provider quotas and server rate limits; watch cost and errors.</li><li>Add logs, uptime monitoring, backups and a rollback plan.</li><li>Record the chosen host, dashboard settings, variables, build commands and live URLs after deploying. Never invent a live URL.</li></ul></section>
+
+<section id="code"><img src="img/structure.webp" width="1200" height="630" alt="Source code" loading="lazy">
+<h2>18. Full source code</h2>
+<p>Choose a side to open its files. Click a file name to read it, then copy it.</p>
+<div class="tabs"><button class="tab" data-code="backend" aria-expanded="false" aria-controls="viewer-backend">Backend code</button><button class="tab" data-code="frontend" aria-expanded="false" aria-controls="viewer-frontend">Frontend code</button><a class="btn" href="downloads/ai-art-gallery-project.zip" download>Download project</a></div>
+<div class="viewer" id="viewer-backend"><div class="files" aria-label="Backend files"></div><div class="code-pane"><div class="codebar"><span class="fname"></span><button class="copy">Copy code</button></div><pre><code></code></pre></div></div>
+<div class="viewer" id="viewer-frontend"><div class="files" aria-label="Frontend files"></div><div class="code-pane"><div class="codebar"><span class="fname"></span><button class="copy">Copy code</button></div><pre><code></code></pre></div></div></section>
+
+<section id="contract"><img src="img/commands.webp" width="1200" height="630" alt="Build instructions" loading="lazy">
+<h2>19. Build instructions and deliverables</h2>
+<p>The brief asks for a working MERN app, not a mock-up. Core rules:</p>
+<ul><li>Read the whole brief and turn it into a checklist before coding.</li><li>Use cloud text-to-image by default and keep the provider replaceable; never expose keys in frontend code.</li><li>Implement authentication, AI studio, history, gallery, upload and publish, profiles, likes, comments, reports, admin moderation, validation, error handling and responsive design.</li><li>Write complete files: no pseudocode, ellipses or fake success responses.</li><li>Check current provider docs, pricing, limits and terms first.</li><li>Run the app and tests; never claim a test passed unless it ran.</li><li>Capture screenshots from the running app and label any placeholder.</li></ul>
+<div class="tbl"><table><tr><th>Deliverable</th></tr><tr><td>Working source repository</td></tr><tr><td>docs/project-documentation.html</td></tr><tr><td>README.md and .env.example</td></tr><tr><td>ER diagram and architecture and flow diagrams</td></tr><tr><td>Actual screenshots</td></tr><tr><td>Automated tests with honest results</td></tr><tr><td>Report mapping each requirement to its files</td></tr></table></div></section>
+
+</main></div>
+<footer>AI Art Generator + Student Art Gallery · <a style="color:#7fe3ee" href="downloads/project-guide.pdf" download>Project guide</a> · <a style="color:#7fe3ee" href="downloads/ai-art-gallery-project.zip" download>Project zip</a></footer>
+<button id="totop" aria-label="Back to top">↑</button>
+<script src="js/code-data.js"></script>
+<script src="js/diagrams.js"></script>
+<script src="js/main.js"></script>
+</body></html>
